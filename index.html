@@ -81,8 +81,84 @@ button:focus-visible{outline:3px solid #f1d79e;outline-offset:3px}
 @media(max-width:700px){.view-grid{grid-template-columns:1fr}.view-card{min-height:0;padding:20px}.view-number{margin-top:10px}.scene{min-height:320px}.character{width:140px;height:185px}.dialogue-panel{margin:0;padding:18px 17px}.dialogue-text{font-size:15px;min-height:130px}.story-controls{margin:18px 0;align-items:stretch;flex-direction:column}.story-controls .primary-btn{width:100%}.novel-top{align-items:flex-start}.chapter-label{max-width:55%;line-height:1.6}.hero-desc{font-size:14px}.ending-card{padding:32px 18px}}
 </style>
 </head>
+<style>
+:root{--ink:#17384d;--blue:#24617b;--pale:#e8f5fa;--gold:#d6b77a;--glass:rgba(8,30,48,.78)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft JhengHei",sans-serif;color:#edf7fb;background:#102c40;min-height:100vh}
+button{font:inherit}
+.screen{display:none;min-height:100vh}
+.screen.active{display:block;animation:fadeIn .45s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+button:focus-visible{outline:3px solid #f1d79e;outline-offset:3px}
+.eyebrow{letter-spacing:4px;font-size:12px;color:#b7d9e7}
+.primary-btn,.secondary-btn{border:1px solid #d8c18d;border-radius:999px;padding:13px 30px;cursor:pointer;transition:.2s}
+.primary-btn{background:linear-gradient(135deg,#e5d09d,#b9975d);color:#19384c;font-weight:700}
+.secondary-btn{background:rgba(255,255,255,.08);color:#eaf5fa;border-color:#7fa7b9}
+.primary-btn:hover,.secondary-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+/* 首頁 */
+#home{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:35px 20px;background:linear-gradient(90deg,rgba(18,24,31,.72),rgba(18,24,31,.38),rgba(18,24,31,.72)),url("assets/opera-epiclese.webp") center center/cover no-repeat}
+#home:before,#home:after{display:none}
+.hero{position:relative;z-index:1;max-width:760px}
+.hero-mark{display:none}
+.hero h1{font-size:clamp(34px,7vw,58px);letter-spacing:5px;margin:12px 0;color:#f4e8c9;text-shadow:0 5px 24px #071d2b}
+.hero-subtitle{font-size:18px;letter-spacing:5px;color:#c9e1eb;margin-bottom:24px}
+.hero-desc{line-height:2;color:#d2e4eb;margin:0 auto 32px;max-width:560px}
+.hero-note{font-size:12px;color:#9ebdca;margin-top:22px;line-height:1.8}
+/* 視角選擇 */
+#selectView{padding:55px 20px;background:linear-gradient(160deg,#183e57,#102c40)}
+#selectView.revealed{display:block;animation:fadeIn .55s ease}
+.page-wrap{width:min(100%,980px);margin:auto}
+.page-heading{text-align:center;margin-bottom:34px}
+.page-heading h2{font-size:30px;color:#f2e7cb;margin:12px 0}
+.page-heading p{color:#b7ced9;line-height:1.8}
+.view-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.view-card{border:1px solid #7599a8;border-radius:18px;padding:25px 20px;background:linear-gradient(155deg,#315d74dd,#193c53ee);color:#eaf5f8;text-align:left;cursor:pointer;min-height:220px;transition:.25s}
+.view-card:hover{transform:translateY(-6px);border-color:#e0c58d;box-shadow:0 14px 30px #061b2b66}
+.view-icon{font-size:35px;margin-bottom:18px}
+.view-card h3{font-size:20px;color:#f1dfb5;margin-bottom:10px}
+.view-card p{font-size:14px;line-height:1.8;color:#c1d7e0}
+.view-number{font-size:11px;letter-spacing:2px;color:#a8c5d1;margin-top:18px}
+.back-row{text-align:center;margin-top:28px}
+/* 視覺小說 */
+#novel{padding:22px 18px 45px;background:linear-gradient(180deg,#183e57,#0c2436);min-height:100vh}
+.novel-wrap{max-width:1000px;margin:auto}
+.novel-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.novel-top .secondary-btn{padding:9px 17px;font-size:13px}
+.chapter-label{font-size:12px;letter-spacing:2px;color:#b5d4e0;text-align:right}
+.scene{position:relative;min-height:390px;border:1px solid #7da3b3;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#7195a5 0,#3e6b82 36%,#1b4058 75%,#102c40 100%);box-shadow:0 18px 45px #061a2a88}
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#061d2b00 35%,#061d2bd9 100%),repeating-linear-gradient(90deg,transparent 0 13%,#d5e8ef0a 13.2% 13.5%);pointer-events:none}
+.scene-decor{position:absolute;inset:25px 7%;border:1px solid #e5d3a455;border-bottom:0;border-radius:50% 50% 0 0;pointer-events:none}
+.scene-title{position:absolute;top:24px;left:25px;z-index:1;font-size:11px;letter-spacing:2px;color:#d4e7ed}
+.scene-emblem{position:absolute;top:68px;left:50%;transform:translateX(-50%);font-size:clamp(70px,12vw,120px);opacity:.75;text-shadow:0 10px 25px #061b2b;filter:drop-shadow(0 0 16px #b8e0ef55)}
+.character{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:180px;height:230px;display:flex;align-items:center;justify-content:center;color:#f6e9c7;font-size:72px;text-shadow:0 5px 20px #061b2b;background:linear-gradient(180deg,#b6dce822,#071d35bb);border:1px solid #d9c58b66;border-bottom:0;border-radius:90px 90px 0 0}
+.character small{position:absolute;bottom:14px;font-size:10px;letter-spacing:3px;color:#d2e4eb}
+.dialogue-panel{position:relative;margin:-2px 18px 0;padding:22px 25px 20px;border:1px solid #9ab7c4;border-radius:0 0 17px 17px;background:var(--glass);box-shadow:0 15px 35px #061a2a66}
+.speaker{display:inline-block;padding:6px 17px;border:1px solid #d8c18d;border-radius:5px 5px 0 0;background:#d8c18d;color:#19384c;font-weight:700;font-size:14px;margin-bottom:12px}
+.dialogue-text{white-space:pre-line;line-height:2;font-size:16px;color:#edf6f9;min-height:110px}
+.evidence{margin:18px 18px 0;padding:15px 19px;border-left:3px solid #d6b77a;background:#ffffff0b;color:#c7dce5;border-radius:0 9px 9px 0}
+.evidence h4{font-size:12px;color:#e5ce98;letter-spacing:1px;margin-bottom:7px}
+.evidence p{font-size:14px;line-height:1.8}
+.story-controls{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:20px 18px 0}
+.progress-area{flex:1}
+.progress-copy{display:flex;justify-content:space-between;color:#a9c8d5;font-size:12px;margin-bottom:8px}
+.progress-track{height:5px;background:#ffffff24;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#9dcbdc,#e4cc91);transition:width .3s}
+.story-controls .primary-btn{white-space:nowrap}
+#novel.inner-view{background:linear-gradient(180deg,#302f59,#171b37)}
+#novel.inner-view .scene{background:radial-gradient(ellipse at 50% 35%,#8581a9 0,#4d527c 40%,#272d50 78%,#171b37 100%)}
+#novel.inner-view .dialogue-panel{background:rgba(18,22,49,.84)}
+/* 結尾 */
+#ending{padding:60px 20px;background:radial-gradient(ellipse at 50% 20%,#426d83,#183c54 55%,#102c40);text-align:center}
+.ending-card{max-width:700px;margin:auto;padding:40px 30px;border:1px solid #9db9c3;border-radius:20px;background:#102c40cc;box-shadow:0 20px 50px #061a2a66}
+.ending-icon{font-size:52px;margin-bottom:15px}
+.ending-card h2{font-size:30px;color:#f0dfb9;margin:12px 0}
+.ending-card p{color:#c4d9e1;line-height:2;margin:12px auto 25px;max-width:520px}
+.ending-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+.site-footer{text-align:center;color:#89a9b8;font-size:11px;line-height:1.8;padding:28px 15px}
+@media(max-width:700px){.view-grid{grid-template-columns:1fr}.view-card{min-height:0;padding:20px}.view-number{margin-top:10px}.scene{min-height:320px}.character{width:140px;height:185px}.dialogue-panel{margin:0;padding:18px 17px}.dialogue-text{font-size:15px;min-height:130px}.story-controls{margin:18px 0;align-items:stretch;flex-direction:column}.story-controls .primary-btn{width:100%}.novel-top{align-items:flex-start}.chapter-label{max-width:55%;line-height:1.6}.hero-desc{font-size:14px}.ending-card{padding:32px 18px}}
+</style>
+</head>
 <body>
-
 <section class="screen active" id="home">
   <div class="hero">
     <div class="eyebrow">FONTAINE · THE TRIAL</div>
@@ -94,368 +170,9 @@ button:focus-visible{outline:3px solid #f1d79e;outline-offset:3px}
     <p class="hero-note">建議使用耳機並開啟音量（目前版本尚未加入背景音樂）。<br>本網站為非官方粉絲創作，僅供劇情體驗與交流。</p>
   </div>
 </section>
-
-<section class="screen" id="selectView">
-  <div class="page-wrap">
-    <div class="page-heading">
-      <div class="eyebrow">CHOOSE YOUR PERSPECTIVE</div>
-      <h2>選擇你的審判視角</h2>
-      <p>同一場審判，從不同立場看見不同的真相。<br>選擇一個視角，開始你的故事。</p>
-    </div>
-    <div class="view-grid">
-      <button class="view-card" onclick="choose('accuse')">
-        <div class="view-icon">⚖️</div><h3>指控與質疑</h3>
-        <p>站在控方與民眾的立場，追問水神的身分，尋找芙寧娜身上的疑點。</p>
-        <div class="view-number">PERSPECTIVE 01</div>
-      </button>
-      <button class="view-card" onclick="choose('defend')">
-        <div class="view-icon">🎭</div><h3>偽裝與辯解</h3>
-        <p>跟隨芙寧娜在審判中的反應，看她如何努力維持水神的姿態。</p>
-        <div class="view-number">PERSPECTIVE 02</div>
-      </button>
-      <button class="view-card" onclick="choose('inner')">
-        <div class="view-icon">💧</div><h3>窺探內心</h3>
-        <p>離開眾人的目光，走進芙寧娜五百年來無人知曉的孤獨與使命。</p>
-        <div class="view-number">PERSPECTIVE 03</div>
-      </button>
-    </div>
-    <div class="back-row"><button class="secondary-btn" onclick="goTo('home')">← 返回首頁</button></div>
-  </div>
-  <div class="site-footer">GENSHIN IMPACT · FONTAINE STORY EXPERIENCE</div>
-</section>
-
-<section class="screen" id="novel">
-  <div class="novel-wrap">
-    <div class="novel-top">
-      <button class="secondary-btn" onclick="goTo('selectView')">← 更換視角</button>
-      <div class="chapter-label" id="chapterLabel">CHAPTER 01 · 指控與質疑</div>
-    </div>
-    <div class="scene">
-      <div class="scene-decor"></div>
-      <div class="scene-title">OPERA EPICLES · COURTROOM</div>
-      <div class="scene-emblem" id="sceneEmblem">⚖️</div>
-      <div class="character"><span id="characterSymbol">⚖️</span><small id="characterCaption">THE TRIAL</small></div>
-    </div>
-    <div class="dialogue-panel">
-      <div class="speaker" id="speakerName">審判紀錄</div>
-      <h2 id="eventTitle" style="font-size:21px;color:#f0dfb9;margin-bottom:12px">故事開始</h2>
-      <div class="dialogue-text" id="eventContent"></div>
-    </div>
-    <div class="evidence">
-      <h4 id="reasonTitle">現場紀錄</h4>
-      <p id="reasonContent"></p>
-    </div>
-    <div class="story-controls">
-      <div class="progress-area">
-        <div class="progress-copy"><span id="progressText">EVENT 01 / 04</span><span id="progressPercent">25%</span></div>
-        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      </div>
-      <button class="primary-btn" id="nextBtn" onclick="nextEvent()">下一段劇情　→</button>
-    </div>
-  </div>
-  <div class="site-footer">楓丹廷的審判 · STORY MODE</div>
-</section>
-
-<section class="screen" id="ending">
-  <div class="ending-card">
-    <div class="ending-icon">✦</div>
-    <div class="eyebrow">CHAPTER COMPLETE</div>
-    <h2 id="endingTitle">本視角劇情完成</h2>
-    <p id="endingText">你已經完成了這段審判紀錄。</p>
-    <div class="ending-actions">
-      <button class="primary-btn" onclick="replayView()">重新閱讀本視角</button>
-      <button class="secondary-btn" onclick="goTo('selectView')">探索其他視角</button>
-      <button class="secondary-btn" onclick="goTo('home')">返回首頁</button>
-    </div>
-  </div>
-  <div class="site-footer">每一種立場，都只能看見真相的一部分。</div>
-</section>
-
+<div class="site-footer">GENSHIN IMPACT · FONTAINE STORY EXPERIENCE</div>
 <script>
-const events = {
-
-    // 第一種：指控與質疑
-    accuse: [
-        {
-            title: "第一項質疑：妳真的是神明嗎？",
-            content:
-`旅行者提出了令人震驚的質疑。
-
-芙寧娜雖然一直以水神的身分出現在楓丹人民面前，
-但她似乎從未展現過真正屬於神明的力量。
-
-如果她真的是水神，為什麼無法證明自己的神力？
-
-這個問題讓整個歌劇院陷入沉默。`,
-            reasonTitle: "現場狀態｜輿論壓力",
-            reason:
-"全場譁然，民眾開始懷疑芙寧娜的身分。原本對水神的信任，正在一點一點崩解。"
-        },
-        {
-            title: "第二項質疑：原始胎海之水",
-            content:
-`僕人提出了更直接的挑戰。
-
-原始胎海之水能夠溶解楓丹人，
-但真正的水元素生命似乎不會受到同樣的影響。
-
-如果芙寧娜真的是水神，
-為什麼不願意接受原始胎海之水的測試？
-
-這項提議將她逼入了更難堪的處境。`,
-            reasonTitle: "現場狀態｜危機升高",
-            reason:
-"這不再只是口頭上的質疑，而是要求她以行動證明自己的神性。"
-        },
-        {
-            title: "第三項質疑：妳為何從不行動？",
-            content:
-`楓丹面臨著預言所帶來的危機。
-
-民眾期待水神能夠拯救他們，
-但芙寧娜似乎一直沒有提出有效的解決方法。
-
-她總是在公開場合表現得充滿自信，
-卻始終沒有真正阻止災難發生。
-
-難道她根本不知道如何拯救楓丹？`,
-            reasonTitle: "現場狀態｜信任危機",
-            reason:
-"人民期待的神明，似乎正在逐漸失去所有人的信任。"
-        },
-        {
-            title: "第四項質疑：五百年的謊言",
-            content:
-`旅行者與眾人逐漸拼湊出芙寧娜身上的矛盾。
-
-她以水神的身分統治楓丹五百年，
-但她的行為、能力與真正的神明存在著許多差異。
-
-她究竟隱瞞了什麼？
-
-這場審判開始從神明的身分，
-轉向她真正的目的。`,
-            reasonTitle: "現場狀態｜真相逼近",
-            reason:
-"所有線索逐漸指向同一個方向：芙寧娜身上，存在著一個持續五百年的秘密。"
-        }
-    ],
-
-    // 第二種：偽裝與辯解
-    defend: [
-        {
-            title: "高傲的水神登場",
-            content:
-`面對眾人的質疑，芙寧娜依舊維持著高傲的姿態。
-
-她試圖用誇張的語氣與戲劇化的表現，
-讓自己重新成為全場的焦點。
-
-即使面對接連不斷的追問，
-她仍然不願意輕易承認自己的弱點。
-
-畢竟，她不能讓任何人看穿自己的真實身分。`,
-            reasonTitle: "面具維持狀態｜演技評估",
-            reason:
-"她刻意提高音量、擺出自信的姿態，試圖用舞台上的氣勢壓過內心的不安。"
-        },
-        {
-            title: "轉移話題的藝術",
-            content:
-`當問題逐漸逼近她無法回答的核心時，
-芙寧娜開始利用自己擅長的表演技巧。
-
-她將注意力轉移到其他事情上，
-試圖讓現場重新回到自己熟悉的節奏。
-
-她必須爭取時間。
-
-只要還能繼續扮演水神，
-就還有機會完成自己背負的使命。`,
-            reasonTitle: "面具維持狀態｜危險程度",
-            reason:
-"每一次成功轉移話題，都只是暫時延後真相揭露的時間。"
-        },
-        {
-            title: "不能露出的恐懼",
-            content:
-`面對越來越尖銳的指控，
-芙寧娜開始出現難以掩飾的慌亂。
-
-她仍然努力維持著笑容，
-但說話的節奏與反應已經不如先前從容。
-
-她知道自己不能說出真相。
-
-因為一旦坦白，五百年來的努力可能就會付諸流水。`,
-            reasonTitle: "面具維持狀態｜瀕臨崩潰",
-            reason:
-"她越是努力表現得若無其事，就越能看出這份偽裝背後承受的巨大壓力。"
-        },
-        {
-            title: "最後的自我辯護",
-            content:
-`審判逐漸走向終點。
-
-芙寧娜試圖以最後的辯解維持水神的尊嚴。
-
-她不願意在眾人面前低頭，
-更不願意讓自己的五百年努力被輕易否定。
-
-然而，她已經快要沒有力氣繼續演下去了。
-
-舞台上的水神，終究也是一個會害怕的人。`,
-            reasonTitle: "面具維持狀態｜最後防線",
-            reason:
-"這場表演已經持續了太久。她所守護的，不只是水神的名號，更是整個楓丹的未來。"
-        }
-    ],
-
-    // 第三種：窺探內心
-    inner: [
-        {
-            title: "第 1 天：漫長使命的開始",
-            content:
-`從那一天起，她必須開始扮演水神。
-
-她不再能以普通人的身分生活，
-而是必須成為所有楓丹人眼中無所不能的神明。
-
-她不能向任何人求助，
-也不能向任何人透露自己的真實身分。
-
-這場表演，從此沒有休息的時間。`,
-            reasonTitle: "五百年倒數｜內心真實溫度",
-            reason:
-"最初的她或許還不明白，這項使命將會奪走自己多少東西。"
-        },
-        {
-            title: "第 50,000 天：無人理解的孤獨",
-            content:
-`日復一日，她必須出現在眾人的面前。
-
-她需要接受掌聲、讚美與期待，
-也必須承受所有人的注視。
-
-但是當舞台落幕，
-她只能獨自面對空蕩蕩的房間。
-
-沒有人知道她真正是誰。
-
-也沒有人能理解她為什麼不能停止表演。`,
-            reasonTitle: "五百年倒數｜孤獨程度",
-            reason:
-"她身邊從來不缺少觀眾，卻始終缺少一個能夠理解真正的她的人。"
-        },
-        {
-            title: "第 100,000 天：不能停止的表演",
-            content:
-`五百年的時間，讓她逐漸習慣了戴上面具。
-
-她必須在每一次公開場合展現笑容，
-即使內心早已疲憊不堪。
-
-她不能生病、不能軟弱，
-更不能讓任何人發現自己只是一個普通人。
-
-因為她知道，
-自己的失敗可能意味著整個楓丹的毀滅。`,
-            reasonTitle: "五百年倒數｜精神負擔",
-            reason:
-"最令人痛苦的不是表演本身，而是明明已經精疲力盡，卻仍然沒有停止的權利。"
-        },
-        {
-            title: "第 182,375 天：最後的堅持",
-            content:
-`五百年，終於來到了最後的時刻。
-
-她已經不知道自己究竟哭過多少次，
-也不知道還要多久才能真正結束這場表演。
-
-她曾經無數次想像，
-如果有一天不必再扮演水神，自己會過著什麼樣的生活。
-
-但是在那一天到來之前，
-她仍然必須繼續守住秘密。
-
-只要能夠拯救楓丹，
-再痛苦也無所謂。`,
-            reasonTitle: "五百年倒數｜內心真實溫度",
-            reason:
-"五百年的孤獨與恐懼，最終都化成了同一個願望：希望楓丹的人民能夠活下去。"
-        }
-    ]
-};
-
-const viewInfo = {
-  accuse:{name:"指控與質疑",speaker:"控方／民眾",icon:"⚖️",caption:"THE ACCUSATION",ending:"你從指控者的角度，逐步看見芙寧娜身分上的疑點。",reason:"審判現場紀錄"},
-  defend:{name:"偽裝與辯解",speaker:"芙寧娜",icon:"🎭",caption:"THE PERFORMANCE",ending:"你看見芙寧娜如何用表演掩飾不安，努力守住自己的秘密。",reason:"面具維持狀態"},
-  inner:{name:"窺探內心",speaker:"芙寧娜的內心",icon:"💧",caption:"THE INNER VOICE",ending:"你走過她漫長的五百年，理解了面具背後的孤獨與願望。",reason:"五百年倒數"}
-};
-let currentType="";
-let currentIndex=0;
-
-function startGame(){
-  const section=document.getElementById("selectView");
-  section.classList.add("revealed");
-  section.scrollIntoView({behavior:"smooth",block:"start"});
-}
-function goTo(screenId){
-  document.querySelectorAll(".screen").forEach(screen=>{
-    screen.classList.remove("active");
-    screen.classList.remove("revealed");
-  });
-  document.getElementById(screenId).classList.add("active");
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-function choose(type){
-  currentType=type;
-  currentIndex=0;
-  document.getElementById("novel").classList.toggle("inner-view",type==="inner");
-  showEvent();
-  goTo("novel");
-}
-function replayView(){
-  currentIndex=0;
-  showEvent();
-  goTo("novel");
-}
-function nextEvent(){
-  if(!currentType)return;
-  const list=events[currentType];
-  if(currentIndex<list.length-1){
-    currentIndex++;
-    showEvent();
-  }else{
-    const info=viewInfo[currentType];
-    document.getElementById("endingTitle").textContent=info.name+"｜本章完成";
-    document.getElementById("endingText").textContent=info.ending+" 你可以重新閱讀本視角，或前往其他視角，拼湊這場審判的全貌。";
-    goTo("ending");
-  }
-}
-function showEvent(){
-  const list=events[currentType];
-  const data=list[currentIndex];
-  const info=viewInfo[currentType];
-  document.getElementById("chapterLabel").textContent="CHAPTER 0"+(Object.keys(viewInfo).indexOf(currentType)+1)+" · "+info.name;
-  document.getElementById("sceneEmblem").textContent=info.icon;
-  document.getElementById("characterSymbol").textContent=info.icon;
-  document.getElementById("characterCaption").textContent=info.caption;
-  document.getElementById("speakerName").textContent=info.speaker;
-  document.getElementById("eventTitle").textContent=data.title;
-  document.getElementById("eventContent").textContent=data.content;
-  document.getElementById("reasonTitle").textContent=data.reasonTitle||info.reason;
-  document.getElementById("reasonContent").textContent=data.reason;
-  const percent=Math.round((currentIndex+1)/list.length*100);
-  document.getElementById("progressText").textContent="EVENT "+String(currentIndex+1).padStart(2,"0")+" / "+String(list.length).padStart(2,"0");
-  document.getElementById("progressPercent").textContent=percent+"%";
-  document.getElementById("progressFill").style.width=percent+"%";
-  document.getElementById("nextBtn").textContent=currentIndex===list.length-1?"完成本視角　✦":"下一段劇情　→";
-  const scene=document.querySelector(".scene");
-  scene.style.animation="none";
-  void scene.offsetWidth;
-  scene.style.animation="fadeIn .4s ease";
-}
+function startGame(){ window.location.href = "trial.html"; }
 </script>
 </body>
 </html>
