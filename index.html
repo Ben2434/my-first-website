@@ -19,18 +19,17 @@ button:focus-visible{outline:3px solid #f1d79e;outline-offset:3px}
 .secondary-btn{background:rgba(255,255,255,.08);color:#eaf5fa;border-color:#7fa7b9}
 .primary-btn:hover,.secondary-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 /* 首頁 */
-#home{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:35px 20px;background:radial-gradient(ellipse at 50% 25%,#477d98 0,#214b66 38%,#102c40 78%)}
-#home:before,#home:after{content:"";position:absolute;border:1px solid #b9d9e344;border-radius:50%;width:520px;height:520px;pointer-events:none}
-#home:before{transform:scaleX(1.5) rotate(25deg)}
-#home:after{transform:scaleX(1.5) rotate(-25deg);width:650px;height:650px}
+#home{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:35px 20px;background:linear-gradient(90deg,rgba(18,24,31,.72),rgba(18,24,31,.38),rgba(18,24,31,.72)),url("assets/opera-epiclese.webp") center center/cover no-repeat}
+#home:before,#home:after{display:none}
 .hero{position:relative;z-index:1;max-width:760px}
-.hero-mark{font-size:58px;margin:26px 0 12px;filter:drop-shadow(0 8px 15px #061b2b)}
+.hero-mark{display:none}
 .hero h1{font-size:clamp(34px,7vw,58px);letter-spacing:5px;margin:12px 0;color:#f4e8c9;text-shadow:0 5px 24px #071d2b}
 .hero-subtitle{font-size:18px;letter-spacing:5px;color:#c9e1eb;margin-bottom:24px}
 .hero-desc{line-height:2;color:#d2e4eb;margin:0 auto 32px;max-width:560px}
 .hero-note{font-size:12px;color:#9ebdca;margin-top:22px;line-height:1.8}
 /* 視角選擇 */
 #selectView{padding:55px 20px;background:linear-gradient(160deg,#183e57,#102c40)}
+#selectView.revealed{display:block;animation:fadeIn .55s ease}
 .page-wrap{width:min(100%,980px);margin:auto}
 .page-heading{text-align:center;margin-bottom:34px}
 .page-heading h2{font-size:30px;color:#f2e7cb;margin:12px 0}
@@ -91,7 +90,7 @@ button:focus-visible{outline:3px solid #f1d79e;outline-offset:3px}
     <h1>楓丹廷的審判</h1>
     <div class="hero-subtitle">芙寧娜的五百年秘密</div>
     <p class="hero-desc">歡迎來到歐庇克萊歌劇院。<br>這是一場關於神明、謊言與真相的審判。<br>選擇你的立場，走進芙寧娜不為人知的故事。</p>
-    <button class="primary-btn" onclick="goTo('selectView')">開始遊戲　→</button>
+    <button class="primary-btn" onclick="startGame()">開始遊戲　→</button>
     <p class="hero-note">建議使用耳機並開啟音量（目前版本尚未加入背景音樂）。<br>本網站為非官方粉絲創作，僅供劇情體驗與交流。</p>
   </div>
 </section>
@@ -396,8 +395,16 @@ const viewInfo = {
 let currentType="";
 let currentIndex=0;
 
+function startGame(){
+  const section=document.getElementById("selectView");
+  section.classList.add("revealed");
+  section.scrollIntoView({behavior:"smooth",block:"start"});
+}
 function goTo(screenId){
-  document.querySelectorAll(".screen").forEach(screen=>screen.classList.remove("active"));
+  document.querySelectorAll(".screen").forEach(screen=>{
+    screen.classList.remove("active");
+    screen.classList.remove("revealed");
+  });
   document.getElementById(screenId).classList.add("active");
   window.scrollTo({top:0,behavior:"smooth"});
 }
