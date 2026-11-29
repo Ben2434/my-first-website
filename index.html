@@ -358,7 +358,7 @@ body.inner-mode {
 
     <div class="choices">
 
-        <button class="choice" onclick="choose('accuse')">
+        <button class="choice" onclick="choose('accuse', this)">
             <div class="symbol">⚖️</div>
             <div>
                 <h3>指控與質疑</h3>
@@ -366,7 +366,7 @@ body.inner-mode {
             </div>
         </button>
 
-        <button class="choice" onclick="choose('defend')">
+        <button class="choice" onclick="choose('defend', this)">
             <div class="symbol">🎭</div>
             <div>
                 <h3>偽裝與辯解</h3>
@@ -374,7 +374,7 @@ body.inner-mode {
             </div>
         </button>
 
-        <button class="choice" onclick="choose('inner')">
+        <button class="choice" onclick="choose('inner', this)">
             <div class="symbol">💧</div>
             <div>
                 <h3>窺探內心</h3>
@@ -407,7 +407,7 @@ body.inner-mode {
 
         <button class="next-btn" id="nextBtn"
                 onclick="nextEvent()" style="display:none;">
-            探索下一個事件 ↻
+            下一段劇情 →
         </button>
 
         <div class="progress" id="progress">
@@ -651,7 +651,7 @@ const events = {
 let currentType = "";
 let currentIndex = 0;
 
-function choose(type) {
+function choose(type, button) {
 
     // 設定目前選擇的視角
     currentType = type;
@@ -662,7 +662,7 @@ function choose(type) {
         btn.classList.remove("active");
     });
 
-    event.currentTarget.classList.add("active");
+    button.classList.add("active");
 
     // 切換內心模式背景
     document.body.classList.toggle(
@@ -680,18 +680,11 @@ function nextEvent() {
 
     const list = events[currentType];
 
-    // 隨機挑選下一個不同事件
-    if (list.length > 1) {
-        let newIndex;
-
-        do {
-            newIndex = Math.floor(Math.random() * list.length);
-        } while (newIndex === currentIndex);
-
-        currentIndex = newIndex;
+    // 按照事件資料庫的排列順序播放，不再隨機抽選
+    if (currentIndex < list.length - 1) {
+        currentIndex++;
+        showEvent();
     }
-
-    showEvent();
 }
 
 function showEvent() {
@@ -717,9 +710,13 @@ function showEvent() {
         "COURT RECORD · EVENT " +
         String(currentIndex + 1).padStart(2, "0");
 
-    // 顯示換事件按鈕
-    document.getElementById("nextBtn").style.display =
-        "block";
+    // 顯示下一段按鈕；抵達最後一段後停止播放
+    const nextBtn = document.getElementById("nextBtn");
+    nextBtn.style.display = "block";
+    nextBtn.disabled = currentIndex === list.length - 1;
+    nextBtn.textContent = currentIndex === list.length - 1
+        ? "本視角劇情已結束"
+        : "下一段劇情 →";
 
     // 更新進度
     const names = {
@@ -731,7 +728,8 @@ function showEvent() {
     document.getElementById("progress").textContent =
         "CURRENT VIEW : " + names[currentType] +
         " ｜ EVENT : " + (currentIndex + 1) +
-        " / " + list.length;
+        " / " + list.length +
+        (currentIndex === list.length - 1 ? " ｜ STORY COMPLETE" : "");
 
     // 重新播放出現動畫
     const result = document.getElementById("result");
